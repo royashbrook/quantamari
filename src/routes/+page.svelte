@@ -1708,7 +1708,10 @@
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://quantamari.royashbrook.com/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://quantamari.royashbrook.com/og.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main class="shell">

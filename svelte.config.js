@@ -37,6 +37,7 @@ const config = {
       // Registration is explicit in +page.svelte so an installed update can
       // wait for the player to choose a safe save-and-reload point.
       register: false,
+      files: (file) => file !== "og.png" && !/\.DS_Store/.test(file),
     },
   },
 };
