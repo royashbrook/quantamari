@@ -12,6 +12,7 @@ const RESCUE_ROUTE = `${base}/rescue`;
 const VERSION_MANIFEST = `${base}/_app/version.json`;
 const STATIC_FILES = files.filter((path) => {
   const fileName = path.slice(path.lastIndexOf("/") + 1);
+  if (fileName === "transfer.html") return true;
   return !fileName.startsWith("_") && !fileName.endsWith(".html");
 });
 const ASSETS = [

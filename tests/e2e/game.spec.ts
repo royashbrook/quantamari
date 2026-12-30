@@ -4699,6 +4699,9 @@ test("a stale waiting worker cannot be offered as a downgrade", async ({
 
 test("a newly loaded build confirms the update only once", async ({ page }) => {
   await page.goto(appPath);
+  // The first mount writes this key. Seed only after that write, or
+  // a late mount can consume the simulated update before the reload.
+  await page.waitForFunction(() => !!localStorage.getItem("quantamari-last-seen-build"));
   await page.evaluate(() => {
     localStorage.setItem("quantamari-last-seen-build", "older-test-build");
   });
@@ -4708,6 +4711,7 @@ test("a newly loaded build confirms the update only once", async ({ page }) => {
   );
 
   await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.quarkatamariReady === "true");
   await expect(page.locator(".toast")).toHaveCount(0);
 });
 
