@@ -228,6 +228,7 @@
               <small>Visit every known and unknown layer</small>
             </span>
           </button>
+          <a id="game-files" href={`${base}/transfer.html`} rel="external" onclick={(event) => { event.preventDefault(); location.replace(event.currentTarget.href); }}><span class={styles.icon} aria-hidden="true">↕</span><span><b>Save / load files</b><small>Move your universe to the Game Shelf</small></span></a>
           <a href={`${base}/rescue`} rel="external">
             <span class={styles.icon} aria-hidden="true">+</span>
             <span>
